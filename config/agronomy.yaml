@@ -18,6 +18,10 @@ soil:
   awc_sensitivity_mm: [80.0, 100.0, 120.0]
   initial_moisture_fraction: 0.65     # Supuesto inicial al día de siembra — # VERIFICAR
 
+water_model:
+  depletion_fraction_p: 0.5           # Confirmado en FAO-56 Tabla 22 (soya: p = 0.50 para ETc ~5 mm/día)
+  primary_provider: open_meteo        # Decisión del equipo: Open-Meteo como fuente principal
+
 phenology:
   # Fracciones del ciclo total (suman 1.0) — # VERIFICAR con guía fenológica de soya
   stages:
@@ -25,36 +29,37 @@ phenology:
       fraction_start: 0.00
       fraction_end: 0.08
       kc: 0.40   # Confirmado en FAO-56 Tabla 12 (Kc_ini = 0.40 para soya)
-      ky: 0.20   # FAO-33 rango inicial/establecimiento ~0.2-0.4 — # VERIFICAR
+      ky: 0.20   # Referencia inicial baja sensibilidad — # VERIFICAR en tabla FAO-33 por etapa
     - id: V
       fraction_start: 0.08
       fraction_end: 0.32
       kc: 0.70   # Interpolación de desarrollo entre Kc_ini y Kc_mid — # VERIFICAR
-      ky: 0.40   # FAO-33 rango vegetativo ~0.5-0.8 — # VERIFICAR
+      ky: 0.40   # Referencia vegetativa moderada — # VERIFICAR en tabla FAO-33 por etapa
     - id: R1-R2
       fraction_start: 0.32
       fraction_end: 0.48
       kc: 1.10   # Transición hacia Kc_mid (FAO-56 Tabla 12: 1.15) — # VERIFICAR
-      ky: 0.85   # FAO-33 ciclo completo ~0.85 (floración ~1.0-1.1) — # VERIFICAR
+      ky: 0.85   # Referencia floración (alta sensibilidad; FAO-33 ciclo completo = 0.85) — # VERIFICAR en tabla FAO-33 por etapa
     - id: R3-R4
       fraction_start: 0.48
       fraction_end: 0.68
       kc: 1.15   # Confirmado en FAO-56 Tabla 12 (Kc_mid = 1.15 para soya)
-      ky: 1.00   # Confirmado en rango FAO-33 formación de rendimiento (~0.8-1.0) — # VERIFICAR
+      ky: 1.00   # Referencia formación de vainas (alta sensibilidad) — # VERIFICAR en tabla FAO-33 por etapa
     - id: R5-R6
       fraction_start: 0.68
       fraction_end: 0.86
       kc: 1.10   # Transición desde Kc_mid hacia Kc_end — # VERIFICAR
-      ky: 1.00   # Confirmado en rango FAO-33 formación de rendimiento (~0.8-1.0) — # VERIFICAR
+      ky: 1.00   # Referencia llenado de grano (alta sensibilidad) — # VERIFICAR en tabla FAO-33 por etapa
     - id: R7-R8
       fraction_start: 0.86
       fraction_end: 1.00
       kc: 0.50   # Confirmado en FAO-56 Tabla 12 (Kc_end = 0.50 para soya)
-      ky: 0.20   # FAO-33 rango madurez ~0.2-0.4 — # VERIFICAR
+      ky: 0.20   # Referencia madurez (baja sensibilidad) — # VERIFICAR en tabla FAO-33 por etapa
 
 risk_thresholds:
   # Decisión de diseño del equipo, no proviene de FAO.
   # Se fijan ANTES de ver los resultados del backtest y no se ajustan para que 2023-2024 'salga bien'.
+  window_days: 14                     # Decisión del equipo: ventana para promediar el estrés
   water_stress_yellow: 0.20
   water_stress_red: 0.40
   excess_rain_3d_yellow_mm: 80.0
