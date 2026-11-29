@@ -1,0 +1,51 @@
+{
+  "series": {
+    "ha_harvest": "Hectares to harvest",
+    "tons_dry": "Dry scenario (t)",
+    "tons_normal": "Normal scenario (t)",
+    "tons_wet": "Wet scenario (t)",
+    "rain_mm": "Rainfall (mm)",
+    "observed_rain_mm": "Observed cumulative rainfall (mm)",
+    "analog_rain_mm": "Analog year cumulative rainfall (mm)",
+    "pct_ha_high_risk": "% hectares at high risk",
+    "delta_tons_dry": "Dry scenario delta (t)",
+    "delta_tons_normal": "Normal scenario delta (t)",
+    "delta_tons_wet": "Wet scenario delta (t)"
+  },
+  "units": {
+    "rain": "mm",
+    "area": "ha",
+    "tons": "t",
+    "pct": "%"
+  },
+  "risk_level": {
+    "green": "No relevant risk",
+    "yellow": "Moderate risk",
+    "red": "High risk"
+  },
+  "campaign_class": {
+    "dry": "Dry campaign",
+    "normal": "Normal campaign",
+    "wet": "Wet campaign"
+  },
+  "stages": {
+    "VE": "Emergence (VE)",
+    "V": "Vegetative (V)",
+    "R1-R2": "Flowering (R1-R2)",
+    "R3-R4": "Pod formation (R3-R4)",
+    "R5-R6": "Seed filling (R5-R6)",
+    "R7-R8": "Maturity / harvest (R7-R8)",
+    "harvested": "Harvested",
+    "pre_sowing": "Pre-sowing"
+  },
+  "map_legend": {
+    "title": "Lot risk traffic light",
+    "green": "Green: no relevant water stress or excess",
+    "yellow": "Yellow: caution due to stress or rain",
+    "red": "Red: high risk to yield or operations"
+  },
+  "map_views": {
+    "streets": "Map",
+    "satellite": "Satellite"
+  }
+}

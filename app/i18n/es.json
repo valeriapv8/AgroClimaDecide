@@ -1,0 +1,51 @@
+{
+  "series": {
+    "ha_harvest": "Hectáreas a cosechar",
+    "tons_dry": "Escenario seco (t)",
+    "tons_normal": "Escenario normal (t)",
+    "tons_wet": "Escenario húmedo (t)",
+    "rain_mm": "Lluvia (mm)",
+    "observed_rain_mm": "Lluvia acumulada observada (mm)",
+    "analog_rain_mm": "Lluvia acumulada año análogo (mm)",
+    "pct_ha_high_risk": "% hectáreas en riesgo alto",
+    "delta_tons_dry": "Diferencia escenario seco (t)",
+    "delta_tons_normal": "Diferencia escenario normal (t)",
+    "delta_tons_wet": "Diferencia escenario húmedo (t)"
+  },
+  "units": {
+    "rain": "mm",
+    "area": "ha",
+    "tons": "t",
+    "pct": "%"
+  },
+  "risk_level": {
+    "green": "Sin riesgo relevante",
+    "yellow": "Riesgo moderado",
+    "red": "Riesgo alto"
+  },
+  "campaign_class": {
+    "dry": "Campaña seca",
+    "normal": "Campaña normal",
+    "wet": "Campaña húmeda"
+  },
+  "stages": {
+    "VE": "Emergencia (VE)",
+    "V": "Vegetativa (V)",
+    "R1-R2": "Floración (R1-R2)",
+    "R3-R4": "Formación de vainas (R3-R4)",
+    "R5-R6": "Llenado de grano (R5-R6)",
+    "R7-R8": "Madurez / cosecha (R7-R8)",
+    "harvested": "Cosechado",
+    "pre_sowing": "Pre-siembra"
+  },
+  "map_legend": {
+    "title": "Semáforo de riesgo del lote",
+    "green": "Verde: sin estrés hídrico ni exceso relevante",
+    "yellow": "Amarillo: precaución por estrés o lluvia",
+    "red": "Rojo: riesgo alto para rendimiento u operación"
+  },
+  "map_views": {
+    "streets": "Mapa",
+    "satellite": "Satélite"
+  }
+}
