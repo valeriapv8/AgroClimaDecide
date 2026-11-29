@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     cache_dir: str = str(DATA_DIR / "cache")
     offline_mode: bool = False
     prewarm: bool = False
+    owner_ref_salt: str = "agroclima-dev-salt"
     map_provider_key: str = ""
 
     model_config = SettingsConfigDict(
