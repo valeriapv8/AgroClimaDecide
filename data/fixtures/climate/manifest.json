@@ -1,0 +1,71 @@
+{
+  "zone_id": "san_julian",
+  "coordinates": {
+    "lat": -16.910497,
+    "lon": -62.6153727
+  },
+  "downloaded_at": "2026-11-29T16:49:59.184910+00:00",
+  "providers": {
+    "open_meteo": {
+      "provider": "open_meteo",
+      "file": "san_julian_daily_open_meteo.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "parameters": {
+        "latitude": -16.910497,
+        "longitude": -62.6153727,
+        "daily": [
+          "precipitation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "et0_fao_evapotranspiration"
+        ],
+        "timezone": "America/La_Paz"
+      },
+      "actual_range": {
+        "start": "1981-01-01",
+        "end": "2026-11-24"
+      },
+      "rows": 16764,
+      "missing_pct": {
+        "rain_mm": 0.0,
+        "t_max_c": 0.0,
+        "t_min_c": 0.0,
+        "et0_mm": 0.0,
+        "soil_wetness_root": 100.0
+      },
+      "license": "CC BY 4.0 (datos no comerciales gratuitos; uso comercial requiere plan pago)",
+      "attribution": "Weather data by Open-Meteo.com (ERA5 / Copernicus)"
+    },
+    "nasa_power": {
+      "provider": "nasa_power",
+      "file": "san_julian_daily_nasa_power.csv",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point",
+      "parameters": {
+        "latitude": -16.910497,
+        "longitude": -62.6153727,
+        "community": "AG",
+        "parameters": [
+          "PRECTOTCORR",
+          "T2M_MAX",
+          "T2M_MIN",
+          "GWETROOT"
+        ],
+        "format": "JSON"
+      },
+      "actual_range": {
+        "start": "1981-01-01",
+        "end": "2026-11-24"
+      },
+      "rows": 16764,
+      "missing_pct": {
+        "rain_mm": 0.0,
+        "t_max_c": 0.0,
+        "t_min_c": 0.0,
+        "et0_mm": 100.0,
+        "soil_wetness_root": 0.0
+      },
+      "license": "Dominio público / acceso abierto NASA Earth Science",
+      "attribution": "Data obtained from the NASA Langley Research Center (LaRC) POWER Project funded through the NASA Earth Science/Applied Science Program."
+    }
+  }
+}
