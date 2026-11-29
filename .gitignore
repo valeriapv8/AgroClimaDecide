@@ -1,0 +1,28 @@
+# Entorno y secretos
+.env
+.venv/
+venv/
+
+# Caché y base de datos local (no versionar según §5 y §17)
+data/cache/
+data/agroclima.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

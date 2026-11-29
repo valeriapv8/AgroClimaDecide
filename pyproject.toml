@@ -1,0 +1,37 @@
+[project]
+name = "agroclima-decide"
+version = "0.1.0"
+description = "Apoyo a la decisión agroclimática para productores y centros de acopio en Santa Cruz"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "sqlalchemy>=2.0.30",
+    "httpx>=0.27.0",
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "shapely>=2.0.4",
+    "pyproj>=3.6.1",
+    "python-telegram-bot>=21.0",
+    "anthropic>=0.34.0",
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.7",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "live: pruebas que consumen la API real de Claude (requiere ANTHROPIC_API_KEY)",
+]

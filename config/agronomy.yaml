@@ -1,0 +1,58 @@
+# Parámetros agronómicos de referencia para soya de verano en Santa Cruz
+# Todos los coeficientes deben validarse con fuente oficial / técnico agrónomo local (# VERIFICAR)
+
+crop:
+  id: soybean_summer
+  name:
+    es: "Soya de verano"
+    en: "Summer soybean"
+  default_cycle_days: 115  # Ciclo promedio de referencia (días) — # VERIFICAR según variedad local
+  base_yield_t_ha: 2.4     # Rendimiento base de referencia (t/ha) — # VERIFICAR con datos CAO/Anapo
+  base_yield_source: "assumption"  # Cambiar a referencia CAO/Anapo verificada
+
+soil:
+  # Capacidad de agua disponible (mm) en zona radicular efectiva — supuesto etiquetado
+  available_water_capacity_mm: 100.0  # # VERIFICAR textura predominante en San Julián
+  initial_moisture_fraction: 0.65     # Supuesto inicial al día de siembra
+
+phenology:
+  # Fracciones del ciclo total (suman 1.0) — # VERIFICAR con guía fenológica de soya
+  stages:
+    - id: VE
+      fraction_start: 0.00
+      fraction_end: 0.08
+      kc: 0.40   # FAO-56 inicial de referencia — # VERIFICAR
+      ky: 0.20   # FAO-33 sensibilidad inicial — # VERIFICAR
+    - id: V
+      fraction_start: 0.08
+      fraction_end: 0.32
+      kc: 0.70   # FAO-56 desarrollo — # VERIFICAR
+      ky: 0.40   # FAO-33 vegetativo — # VERIFICAR
+    - id: R1-R2
+      fraction_start: 0.32
+      fraction_end: 0.48
+      kc: 1.10   # FAO-56 floración — # VERIFICAR
+      ky: 0.85   # FAO-33 floración (alta sensibilidad) — # VERIFICAR
+    - id: R3-R4
+      fraction_start: 0.48
+      fraction_end: 0.68
+      kc: 1.15   # FAO-56 formación de vainas — # VERIFICAR
+      ky: 1.00   # FAO-33 formación de vainas — # VERIFICAR
+    - id: R5-R6
+      fraction_start: 0.68
+      fraction_end: 0.86
+      kc: 1.10   # FAO-56 llenado de grano — # VERIFICAR
+      ky: 1.00   # FAO-33 llenado de grano — # VERIFICAR
+    - id: R7-R8
+      fraction_start: 0.86
+      fraction_end: 1.00
+      kc: 0.50   # FAO-56 madurez/senescencia — # VERIFICAR
+      ky: 0.20   # FAO-33 madurez — # VERIFICAR
+
+risk_thresholds:
+  # Umbrales de estrés hídrico (1 - ETa/ETc promedio en ventana) para semáforo — # VERIFICAR
+  water_stress_yellow: 0.20
+  water_stress_red: 0.40
+  # Exceso de lluvia en ventana corta (mm en 3 días) — # VERIFICAR
+  excess_rain_3d_yellow_mm: 80.0
+  excess_rain_3d_red_mm: 130.0

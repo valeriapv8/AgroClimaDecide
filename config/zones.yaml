@@ -1,0 +1,26 @@
+# Zonas productivas configurables para AgroClima Decide
+# Coordenadas y bbox aproximados de San Julián (Santa Cruz, Bolivia) — # VERIFICAR límites municipales oficiales
+
+default_zone: san_julian
+
+zones:
+  san_julian:
+    id: san_julian
+    name:
+      es: "San Julián"
+      en: "San Julián"
+    department: "Santa Cruz"
+    country: "Bolivia"
+    center:
+      lat: -16.9065  # VERIFICAR centroide agrícola de referencia
+      lon: -62.6167  # VERIFICAR centroide agrícola de referencia
+    bbox:
+      # [min_lon, min_lat, max_lon, max_lat] — # VERIFICAR límites exactos del municipio
+      - -63.05
+      - -17.35
+      - -62.15
+      - -16.45
+    initial_view:
+      zoom: 10
+      pitch: 0
+      bearing: 0
