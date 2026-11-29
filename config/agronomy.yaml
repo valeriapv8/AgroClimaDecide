@@ -1,0 +1,61 @@
+# Parámetros agronómicos de referencia para soya de verano en Santa Cruz
+# Coeficientes base contrastados con FAO-56 / FAO-33 donde se indica; el resto permanece marcado # VERIFICAR
+
+crop:
+  id: soybean_summer
+  name:
+    es: "Soya de verano"
+    en: "Summer soybean"
+  default_cycle_days: 115  # Ciclo promedio de referencia (días) — # VERIFICAR según variedad local
+  # promedio de la campaña de verano 2025-2026 citado en el documento de retos del hackathon (eju.tv, 22/07/2026);
+  # es un rendimiento OBSERVADO, no el potencial sin estrés; sirve para comparar curvas relativas.
+  base_yield_t_ha: 2.36
+  base_yield_source: "reference"
+
+soil:
+  # Capacidad de agua disponible (mm) en zona radicular efectiva — supuesto etiquetado
+  available_water_capacity_mm: 100.0  # # VERIFICAR textura predominante en San Julián
+  awc_sensitivity_mm: [80.0, 100.0, 120.0]
+  initial_moisture_fraction: 0.65     # Supuesto inicial al día de siembra — # VERIFICAR
+
+phenology:
+  # Fracciones del ciclo total (suman 1.0) — # VERIFICAR con guía fenológica de soya
+  stages:
+    - id: VE
+      fraction_start: 0.00
+      fraction_end: 0.08
+      kc: 0.40   # Confirmado en FAO-56 Tabla 12 (Kc_ini = 0.40 para soya)
+      ky: 0.20   # FAO-33 rango inicial/establecimiento ~0.2-0.4 — # VERIFICAR
+    - id: V
+      fraction_start: 0.08
+      fraction_end: 0.32
+      kc: 0.70   # Interpolación de desarrollo entre Kc_ini y Kc_mid — # VERIFICAR
+      ky: 0.40   # FAO-33 rango vegetativo ~0.5-0.8 — # VERIFICAR
+    - id: R1-R2
+      fraction_start: 0.32
+      fraction_end: 0.48
+      kc: 1.10   # Transición hacia Kc_mid (FAO-56 Tabla 12: 1.15) — # VERIFICAR
+      ky: 0.85   # FAO-33 ciclo completo ~0.85 (floración ~1.0-1.1) — # VERIFICAR
+    - id: R3-R4
+      fraction_start: 0.48
+      fraction_end: 0.68
+      kc: 1.15   # Confirmado en FAO-56 Tabla 12 (Kc_mid = 1.15 para soya)
+      ky: 1.00   # Confirmado en rango FAO-33 formación de rendimiento (~0.8-1.0) — # VERIFICAR
+    - id: R5-R6
+      fraction_start: 0.68
+      fraction_end: 0.86
+      kc: 1.10   # Transición desde Kc_mid hacia Kc_end — # VERIFICAR
+      ky: 1.00   # Confirmado en rango FAO-33 formación de rendimiento (~0.8-1.0) — # VERIFICAR
+    - id: R7-R8
+      fraction_start: 0.86
+      fraction_end: 1.00
+      kc: 0.50   # Confirmado en FAO-56 Tabla 12 (Kc_end = 0.50 para soya)
+      ky: 0.20   # FAO-33 rango madurez ~0.2-0.4 — # VERIFICAR
+
+risk_thresholds:
+  # Decisión de diseño del equipo, no proviene de FAO.
+  # Se fijan ANTES de ver los resultados del backtest y no se ajustan para que 2023-2024 'salga bien'.
+  water_stress_yellow: 0.20
+  water_stress_red: 0.40
+  excess_rain_3d_yellow_mm: 80.0
+  excess_rain_3d_red_mm: 130.0

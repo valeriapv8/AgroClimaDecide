@@ -1,0 +1,32 @@
+# Zonas productivas configurables para AgroClima Decide
+# Fuente de límites y centro urbano: Nominatim/OpenStreetMap, consultado el 2026-11-29.
+
+default_zone: san_julian
+
+zones:
+  san_julian:
+    id: san_julian
+    name:
+      es: "San Julián"
+      en: "San Julián"
+    department: "Santa Cruz"
+    country: "Bolivia"
+    center:
+      # Centro urbano de San Julián (Nominatim/OSM, 2026-11-29), usado como proxy del núcleo agrícola.
+      # SUPUESTO: la actividad agrícola se concentra alrededor del pueblo
+      lat: -16.9104970
+      lon: -62.6153727
+    bbox:
+      # Fuente: Nominatim/OpenStreetMap, relation/4511275, consultado el 2026-11-29. Límite del municipio.
+      # [min_lon, min_lat, max_lon, max_lat]
+      - -63.4573307
+      - -17.1727436
+      - -62.3235057
+      - -16.4164731
+    # Supuestos del equipo sobre cobertura espacial:
+    climate_point_note: "Un solo punto climático para toda la zona"
+    lot_radius_km: 15
+    initial_view:
+      zoom: 10
+      pitch: 0
+      bearing: 0
