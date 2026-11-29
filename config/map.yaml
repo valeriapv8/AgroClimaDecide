@@ -1,4 +1,4 @@
-# Configuración de mapas y teselas — # VERIFICAR términos de uso y límites antes de producción
+# Configuración de mapas y teselas (URLs y atribuciones verificadas el 2026-11-29)
 
 basemaps:
   streets:
@@ -7,9 +7,10 @@ basemaps:
     label:
       es: "Mapa"
       en: "Map"
-    # # VERIFICAR política de uso de tiles de OpenStreetMap (User-Agent / límites de tráfico)
+    # Política de uso: https://operations.osmfoundation.org/policies/tiles/
+    # Requiere User-Agent o Referer válido, respetar cabeceras de caché (mín. 7 días) y prohibido scraping masivo.
     tile_url_template: "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-    attribution: "© OpenStreetMap contributors"
+    attribution: "© OpenStreetMap contributors (https://www.openstreetmap.org/copyright)"
     max_zoom: 19
 
   satellite:
@@ -18,19 +19,8 @@ basemaps:
     label:
       es: "Satélite"
       en: "Satellite"
-    # # VERIFICAR términos de uso de Esri World Imagery
-    tile_url_template: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-    attribution: "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+    # Términos de uso: Esri Master License Agreement / ArcGIS Online (https://goto.arcgisonline.com/maps/World_Imagery)
+    # Permite uso en mapas web dinámicos con atribución visible; prohíbe reventa directa y descarga masiva offline.
+    tile_url_template: "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+    attribution: "Sources: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
     max_zoom: 18
-
-overlays:
-  ndvi_visual:
-    id: ndvi_visual
-    priority: extra
-    enabled: false
-    label:
-      es: "NDVI visual (referencia)"
-      en: "Visual NDVI (reference)"
-    # # VERIFICAR capa WMTS/XYZ exacta de NASA GIBS y formato de fecha
-    tile_url_template: "<plantilla_nasa_gibs_ndvi_verificar>"
-    attribution: "NASA GIBS"
