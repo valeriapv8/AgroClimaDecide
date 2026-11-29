@@ -1,5 +1,5 @@
 # Zonas productivas configurables para AgroClima Decide
-# Coordenadas y bbox aproximados de San Julián (Santa Cruz, Bolivia) — # VERIFICAR límites municipales oficiales
+# Fuente de límites y centro urbano: Nominatim/OpenStreetMap, consultado el 2026-11-29.
 
 default_zone: san_julian
 
@@ -12,14 +12,20 @@ zones:
     department: "Santa Cruz"
     country: "Bolivia"
     center:
-      lat: -16.9065  # VERIFICAR centroide agrícola de referencia
-      lon: -62.6167  # VERIFICAR centroide agrícola de referencia
+      # Centro urbano de San Julián (Nominatim/OSM, 2026-11-29), usado como proxy del núcleo agrícola.
+      # SUPUESTO: la actividad agrícola se concentra alrededor del pueblo
+      lat: -16.9104970
+      lon: -62.6153727
     bbox:
-      # [min_lon, min_lat, max_lon, max_lat] — # VERIFICAR límites exactos del municipio
-      - -63.05
-      - -17.35
-      - -62.15
-      - -16.45
+      # Fuente: Nominatim/OpenStreetMap, relation/4511275, consultado el 2026-11-29. Límite del municipio.
+      # [min_lon, min_lat, max_lon, max_lat]
+      - -63.4573307
+      - -17.1727436
+      - -62.3235057
+      - -16.4164731
+    # Supuestos del equipo sobre cobertura espacial:
+    climate_point_note: "Un solo punto climático para toda la zona"
+    lot_radius_km: 15
     initial_view:
       zoom: 10
       pitch: 0
