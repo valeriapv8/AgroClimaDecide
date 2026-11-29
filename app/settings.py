@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite:///{(DATA_DIR / 'agroclima.db').as_posix()}"
     cache_dir: str = str(DATA_DIR / "cache")
     offline_mode: bool = False
+    prewarm: bool = False
     map_provider_key: str = ""
 
     model_config = SettingsConfigDict(

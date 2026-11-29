@@ -7,12 +7,17 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.health import router as health_router
 from app.db import init_db
+from app.settings import get_settings
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     """Inicializa recursos al arrancar la aplicación."""
     init_db()
+    if get_settings().prewarm:
+        from scripts.prewarm import run_prewarm
+
+        await run_prewarm()
     yield
 
 

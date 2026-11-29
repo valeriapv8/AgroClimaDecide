@@ -6,12 +6,23 @@ para evitar extrapolaciones irreales cuando `F_clim` es bajo.
 
 from collections import defaultdict
 from datetime import date, timedelta
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from pydantic import BaseModel
 
 from app.services.engine.analogs import CampaignClass, _safe_year_date, analyze_analogs
+from app.services.engine.cache import (
+    CACHE_STATS,
+    compute_agronomy_hash,
+    compute_climate_hash,
+    compute_lots_hash,
+    get_cached_curve,
+    get_cached_f_clim,
+    set_cached_curve,
+    set_cached_f_clim,
+)
 from app.services.engine.params import AgronomyConfig, load_agronomy_params
 from app.services.engine.phenology import stage_for
 from app.services.engine.risk import lot_risk
@@ -64,18 +75,41 @@ class HarvestCurveResult(BaseModel):
     meta: HarvestCurveMeta
 
 
-def _compute_climatology_factor(
+def compute_climatology_factor(
     history_df: pd.DataFrame,
     sowing_date: date,
     cycle_days: int,
     as_of_date: date,
     cfg: AgronomyConfig,
+    agronomy_hash: str | None = None,
+    climate_hash: str | None = None,
+    cache_dir: Path | None = None,
+    rain_by_date: dict[date, float] | None = None,
+    et0_by_date: dict[date, float] | None = None,
 ) -> float:
-    """Calcula el yield_factor medio histórico (F_clim) para la misma fecha de siembra y ciclo."""
-    df = history_df.copy()
-    df["date"] = pd.to_datetime(df["date"]).dt.date
-    min_year = min(df["date"]).year
-    max_year = max(df["date"]).year
+    """Calcula el yield_factor medio histórico (F_clim) con caché persistente en disco."""
+    agro_h = agronomy_hash or compute_agronomy_hash(cfg)
+    clim_h = climate_hash or compute_climate_hash(history_df)
+    awc_mm = cfg.soil.available_water_capacity_mm
+
+    cached = get_cached_f_clim(
+        sowing_date, cycle_days, awc_mm, agro_h, clim_h, cache_dir=cache_dir
+    )
+    if cached is not None:
+        return cached
+
+    CACHE_STATS["f_clim_computes"] += 1
+
+    if rain_by_date is None or et0_by_date is None:
+        df = history_df.copy()
+        df["date"] = pd.to_datetime(df["date"]).dt.date
+        df = df.sort_values("date").drop_duplicates(subset=["date"])
+        rain_by_date = dict(zip(df["date"], df["rain_mm"].astype(float)))
+        et0_by_date = dict(zip(df["date"], df["et0_mm"].astype(float)))
+
+    all_dates = list(rain_by_date.keys())
+    min_year = min(all_dates).year
+    max_year = max(all_dates).year
 
     factors: list[float] = []
     for yr in range(min_year, max_year + 1):
@@ -86,12 +120,16 @@ def _compute_climatology_factor(
         if hist_harv > as_of_date:
             continue
 
-        sub = df[(df["date"] >= hist_sow) & (df["date"] <= hist_harv)]
-        if len(sub) != cycle_days + 1:
-            continue
-        if sub["rain_mm"].isna().any() or sub["et0_mm"].isna().any():
+        window_dates = [hist_sow + timedelta(days=i) for i in range(cycle_days + 1)]
+        if not all(d in rain_by_date for d in window_dates):
             continue
 
+        rains = [rain_by_date[d] for d in window_dates]
+        et0s = [et0_by_date[d] for d in window_dates]
+        if any(np.isnan(x) for x in rains) or any(np.isnan(x) for x in et0s):
+            continue
+
+        sub = pd.DataFrame({"date": window_dates, "rain_mm": rains, "et0_mm": et0s})
         wb = run_water_balance(sub, hist_sow, cycle_days=cycle_days, cfg=cfg)
         factors.append(yield_factor(wb, cfg=cfg))
 
@@ -100,6 +138,10 @@ def _compute_climatology_factor(
     mean_factor = float(np.mean(factors))
     if mean_factor <= 0.0:
         raise ValueError("El factor climatológico medio (F_clim) resultó <= 0.")
+
+    set_cached_f_clim(
+        sowing_date, cycle_days, awc_mm, agro_h, clim_h, mean_factor, cache_dir=cache_dir
+    )
     return mean_factor
 
 
@@ -110,6 +152,8 @@ def build_harvest_curve(
     cfg: AgronomyConfig | None = None,
     k: int = 5,
     use_all_years: bool = False,
+    zone_id: str = "default",
+    cache_dir: Path | None = None,
 ) -> HarvestCurveResult:
     """Agrupa lotes por fecha de siembra y construye la curva semanal en 3 escenarios."""
     params = cfg or load_agronomy_params()
@@ -128,7 +172,21 @@ def build_harvest_curve(
     df_hist = history_df.copy()
     df_hist["date"] = pd.to_datetime(df_hist["date"]).dt.date
     # Anti-fuga: solo clima observado <= as_of_date
-    df_obs = df_hist[df_hist["date"] <= as_of_date].copy()
+    df_obs = df_hist[df_hist["date"] <= as_of_date].sort_values("date").drop_duplicates(subset=["date"])
+
+    agro_h = compute_agronomy_hash(params)
+    clim_h = compute_climate_hash(df_obs)
+    lots_h = compute_lots_hash(lots)
+    lru_key = f"{zone_id}|{as_of_date.isoformat()}|{lots_h}|{agro_h}|{clim_h}|{k}|{use_all_years}"
+
+    cached_curve = get_cached_curve(lru_key)
+    if cached_curve is not None:
+        return cached_curve
+
+    CACHE_STATS["curve_computes"] += 1
+
+    rain_by_date = dict(zip(df_obs["date"], df_obs["rain_mm"].astype(float)))
+    et0_by_date = dict(zip(df_obs["date"], df_obs["et0_mm"].astype(float)))
 
     # Agrupar lotes por (sowing_date, cycle_days) para calcular una vez por grupo
     groups: dict[tuple[date, int], list[LotInput]] = defaultdict(list)
@@ -145,7 +203,18 @@ def build_harvest_curve(
         harvest_date = sow_date + timedelta(days=cyc)
         observed = harvest_date <= as_of_date
 
-        f_clim = _compute_climatology_factor(df_obs, sow_date, cyc, as_of_date, params)
+        f_clim = compute_climatology_factor(
+            df_obs,
+            sow_date,
+            cyc,
+            as_of_date,
+            params,
+            agronomy_hash=agro_h,
+            climate_hash=clim_h,
+            cache_dir=cache_dir,
+            rain_by_date=rain_by_date,
+            et0_by_date=et0_by_date,
+        )
 
         if observed:
             wb_obs = run_water_balance(df_obs, sow_date, cycle_days=cyc, cfg=params, end_date=harvest_date)
@@ -234,14 +303,13 @@ def build_harvest_curve(
             )
         )
 
-    # Clasificación de campaña ponderada por hectáreas
     class_weights: dict[CampaignClass, float] = {"dry": 0.0, "normal": 0.0, "wet": 0.0}
     for ha, cls in group_classes:
         class_weights[cls] += ha
     dominant_class = max(class_weights.items(), key=lambda kv: kv[1])[0]
 
     origins = sorted({l.data_origin for l in lots})
-    return HarvestCurveResult(
+    result = HarvestCurveResult(
         weeks=weeks,
         meta=HarvestCurveMeta(
             as_of_date=as_of_date,
@@ -257,3 +325,5 @@ def build_harvest_curve(
             ],
         ),
     )
+    set_cached_curve(lru_key, result)
+    return result

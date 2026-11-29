@@ -1,0 +1,31 @@
+# Parámetros de generación de lotes simulados — SUPUESTO DEL EQUIPO
+# Todos los lotes generados con esta configuración se marcan data_origin: "simulated".
+
+random_seed: 202604
+
+sowing_window:
+  # Ventana típica de siembra de soya de verano en Santa Cruz (concentrada a mediados de noviembre)
+  # SUPUESTO DEL EQUIPO
+  start_month: 11
+  start_day: 1
+  end_month: 12
+  end_day: 15
+  peak_month: 11
+  peak_day: 18
+  std_days: 10.0
+
+hectares:
+  # Distribución lognormal acotada (ha) — SUPUESTO DEL EQUIPO
+  lognormal_mean: 4.1   # exp(4.1) ~ 60 ha mediana
+  lognormal_sigma: 0.65
+  min_ha: 20.0
+  max_ha: 500.0
+
+cycle_variants:
+  # Variantes de ciclo (días) y sus pesos relativos — SUPUESTO DEL EQUIPO
+  - days: 105
+    weight: 0.20
+  - days: 115
+    weight: 0.60
+  - days: 125
+    weight: 0.20
