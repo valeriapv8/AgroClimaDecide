@@ -1,10 +1,8 @@
-# AgroClima Decide
+# AgroClima
 
 **Apoyo a la decisión agroclimática para productores y técnicos de Santa Cruz**
 
 Prototipo para el **Hackathon Regional 2026 – Sede Santa Cruz**, desarrollado para el **Reto 2: Producir con más certeza, decidir bien en el campo**.
-
-> *El nombre es provisional; cámbialo por el de tu equipo.*
 
 ---
 
@@ -90,28 +88,12 @@ Las cifras muestran que hubo pérdidas por clima, pero no prueban por sí solas 
 - ¿Qué decisión les gustaría tener más clara?
 - ¿Les serviría una alerta como esta?
 
-*Resultados de la validación: (completar)*
-
-## Instalación y uso
-
-*(Completar cuando el prototipo esté construido: requisitos, instalación, variables de entorno y cómo ejecutarlo.)*
-
-```bash
-# ejemplo, ajustar al stack final
-git clone <repositorio>
-cd agroclima-decide
-```
-
 ## Limitaciones y próximos pasos
 
 - Las reglas de riesgo son simples y deben ajustarse con criterio agronómico.
 - Ampliar a otros cultivos (maíz, sorgo, trigo) y otros municipios.
 - Incorporar ganadería (manejo de pasturas y carga animal), también parte del Reto 2.
 - Registro de lo hecho en cada campaña para aprender de ello.
-
-## Equipo
-
-*(Completar: nombres e integrantes.)*
 
 ---
 
